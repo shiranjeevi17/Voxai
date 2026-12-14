@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-white text-zinc-900 antialiased transition-colors duration-200 dark:bg-ink-950 dark:text-zinc-100; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-vox-500; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-vox-600 text-white hover:bg-vox-700; }
+  .btn-ghost { @apply btn text-zinc-600 hover:bg-vox-50 dark:text-zinc-300 dark:hover:bg-ink-700; }
+  .field { @apply w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm placeholder:text-zinc-400 dark:border-ink-700 dark:bg-ink-900; }
+  .panel { @apply rounded-xl border border-zinc-200 bg-vox-50/40 dark:border-ink-700 dark:bg-ink-900; }
+}
+/* the orb pulses with the microphone state; disabled for reduced-motion users */
+@keyframes bar { 0%,100% { transform: scaleY(.25) } 50% { transform: scaleY(1) } }
+.bar { animation: bar 0.9s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; transform: scaleY(.6) } }
+.pre-code pre { @apply overflow-x-auto rounded-lg !bg-ink-950 p-3 text-[13px]; }

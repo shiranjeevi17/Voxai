@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/voxai?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    username: root
+    password: shiran
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none   # schema is owned by Flyway
+  flyway:
+    enabled: true
+server:
+  port: 8080
+app:
+  jwt:
+    # MUST be 32+ chars. Override JWT_SECRET in every real environment.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    access-ttl-minutes: 15
+    refresh-ttl-days: 7
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  llm:
+    # Any OpenAI-compatible endpoint: OpenAI, Groq, OpenRouter, Ollama (http://localhost:11434/v1), ...
+    base-url: ${LLM_BASE_URL:https://api.openai.com/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:gpt-4o-mini}
+    system-prompt: ${LLM_SYSTEM_PROMPT:You are VoxAI, a concise, friendly voice and text assistant. Keep answers clear. Use Markdown for code.}
+    history-limit: 30
