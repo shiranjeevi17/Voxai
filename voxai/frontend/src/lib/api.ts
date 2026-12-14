@@ -4,6 +4,8 @@ export interface Conversation { id: number; title: string; createdAt: string; up
 export interface Msg { id: number; role: 'user' | 'assistant'; content: string; createdAt: string }
 
 const RT = 'voxai-rt'
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+
 let accessToken: string | null = null
 
 export function saveSession(a: AuthResponse) { accessToken = a.accessToken; localStorage.setItem(RT, a.refreshToken) }
@@ -17,7 +19,7 @@ export function refreshSession(): Promise<boolean> {
   refreshing ??= (async () => {
     const rt = localStorage.getItem(RT)
     if (!rt) return false
-    const r = await fetch('/api/auth/refresh', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }) })
+    const r = await fetch(`${API_BASE_URL}/api/auth/refresh`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken: rt }) })
     if (!r.ok) { clearSession(); return false }
     saveSession(await r.json())
     return true
@@ -33,7 +35,7 @@ async function raw(path: string, init: RequestInit & { json?: unknown } = {}): P
   const headers = new Headers(init.headers)
   if (init.json !== undefined) headers.set('Content-Type', 'application/json')
   if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`)
-  return fetch(`/api${path}`, { ...init, headers, body: init.json !== undefined ? JSON.stringify(init.json) : init.body })
+  return fetch(`${API_BASE_URL}/api${path}`, { ...init, headers, body: init.json !== undefined ? JSON.stringify(init.json) : init.body })
 }
 
 export async function api<T>(path: string, init: RequestInit & { json?: unknown } = {}): Promise<T> {
