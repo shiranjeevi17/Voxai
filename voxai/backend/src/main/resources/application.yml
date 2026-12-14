@@ -1,8 +1,8 @@
 spring:
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/voxai?createDatabaseIfNotExist=true&serverTimezone=UTC}
-    username: root
-    password: shiran
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:shiran}
   jpa:
     open-in-view: false
     hibernate:
@@ -10,7 +10,7 @@ spring:
   flyway:
     enabled: true
 server:
-  port: 8080
+  port: ${PORT:8080}
 app:
   jwt:
     # MUST be 32+ chars. Override JWT_SECRET in every real environment.
